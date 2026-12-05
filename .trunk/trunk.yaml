@@ -7,8 +7,8 @@ cli:
 plugins:
   sources:
     - id: trunk
-      ref: v1.11.0
-      uri: https://github.com/trunk-io/plugins
+      ref: v1.11.0-fork.4
+      uri: https://github.com/AndrewDongminYoo/trunk-plugins
 # Many linters and tools depend on runtimes - configure them here. (https://docs.trunk.io/runtimes)
 runtimes:
   enabled:
@@ -21,6 +21,7 @@ lint:
       commands:
         - name: upgrade
           enabled: true
+          cache_results: false
     - name: trufflehog
       commands:
         - name: lint
@@ -40,13 +41,13 @@ lint:
     - grype
   enabled:
     - actionlint@1.7.12
-    - checkov@3.4.11
+    - checkov@3.4.14
     - git-diff-check
     - markdownlint@0.50.1
     - osv-scanner@2.7.1
     - pinact@4.1.1!
-    - prettier@3.10.1
-    - trivy@0.76.2
+    - prettier@3.10.2
+    - trivy@0.77.0
     - trufflehog@3.100.1
     - yamllint@1.38.0
 actions:
@@ -57,4 +58,4 @@ actions:
     - trunk-upgrade-available
 tools:
   enabled:
-    - oxfmt@0.80.0
+    - oxfmt@0.81.0
