@@ -82,6 +82,9 @@ test("rescores a retained source when its archived fingerprint changed", () => {
   const dir = fixture([["p", "old1", 40]]);
   const transcript = path.join(dir, "p", "old1.jsonl");
   fs.writeFileSync(transcript, "RESUMED\n");
+  // The rewrite sets a real mtime, which would age against the fixed NOW.
+  const agedAt = new Date(NOW - 40 * DAY_MS);
+  fs.utimesSync(transcript, agedAt, agedAt);
   const oldFingerprint = fingerprintContents(Buffer.from("{}\n"));
 
   const candidates = scanCold({
